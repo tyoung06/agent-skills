@@ -1,0 +1,3 @@
+{
+  "tests/test_build_start_run_agent.py::test_door_passes_the_zero_call_suite": true
+}

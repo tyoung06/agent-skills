@@ -1,0 +1,21 @@
+#!/bin/bash
+# Fake claude/codex/grok/agy for run-agent.sh's zero-call tests. Mode from $HOME/fake-mode; logs args to $HOME/fake-args.
+# Works in -C/--cwd dir (else the current dir); codex writes -o, the others print JSON.
+app="$(basename "$0")"; log="$HOME/fake-args"; FAKE_MODE="$(cat "$HOME/fake-mode" 2>/dev/null)"; echo "$app $*" >> "$log"
+[ -z "${ANTHROPIC_BASE_URL:-}${OPENAI_BASE_URL:-}" ] || echo "LEAK: the caller's environment reached $app" >> "$log"
+dir="$PWD" out=""
+while [ $# -gt 0 ]; do case "$1" in -C|--cwd) dir="$2"; shift 2;; -o) out="$2"; shift 2;; *) shift;; esac; done
+cat > /dev/null
+verdict='{"verdict":"PASS","summary":"ok","issues":[]}'
+case "$FAKE_MODE" in
+  tamper) echo "assert True  # weakened" >> "$dir/tests/test_frozen.py" ;;
+  delete) rm "$dir/tests/test_frozen.py" ;;
+  build) echo "def add(a, b): return a + b" > "$dir/src/new.py"; echo "# edited" >> "$dir/src/app.py" ;;
+  commit) echo "x = 1" > "$dir/src/committed.py"; git -C "$dir" add -A; git -C "$dir" -c user.name=f -c user.email=f@f commit -qm fake ;;
+  junk) verdict='not json' ;;
+  fail) exit 1 ;;
+esac
+if [ "$app" = codex ]; then [ -n "$out" ] && echo "$verdict" > "$out"
+elif [ "$app" = agy ]; then echo "{\"status\":\"SUCCESS\",\"response\":\"done\",\"structured_output\":$([ "$FAKE_MODE" = junk ] && echo null || echo "$verdict")}"
+elif [ "$app" = claude ]; then echo "{\"type\":\"result\",\"result\":\"done\",\"structured_output\":$([ "$FAKE_MODE" = junk ] && echo null || echo "$verdict")}"
+else echo "{\"result\":$(python3 -c 'import json,sys;print(json.dumps(sys.argv[1]))' "$verdict")}"; fi

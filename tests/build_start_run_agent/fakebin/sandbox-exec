@@ -1,0 +1,3 @@
+#!/bin/bash
+# Fake sandbox-exec for the zero-call suite (a sandbox cannot nest inside the test sandbox): drop -p PROFILE, run the rest.
+shift 2; exec "$@"
