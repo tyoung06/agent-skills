@@ -1,14 +1,14 @@
 ---
-name: grill-with-docs
+name: spec-interview
 description: A relentless interview to sharpen a plan or design, run one question at a time, the user's answer first, asking only the questions that are theirs to decide, which writes the project's decisions file and glossary as it goes.
 disable-model-invocation: true
 ---
 
-# Grill with docs
+# Spec interview
 
-<!-- Written by Trevor Young (2026-12-17). It uses two other skills: `grilling` (the design-tree method, upstream mattpocock/skills, left unedited and installed separately) and `domain-modeling` (the decisions file and glossary, adapted from mattpocock/skills). Where this file and `grilling` differ, this file wins. -->
+<!-- By Trevor Young (2026-12-17), adapted from Matt Pocock's grill-with-docs (https://github.com/mattpocock/skills, MIT) with the interview rules rewritten. It uses two other skills: `grilling` (the design-tree method, upstream mattpocock/skills, left unedited and installed separately) and `domain-lock` (the decisions file and glossary, adapted from mattpocock/skills). Where this file and `grilling` differ, this file wins. -->
 
-Read and use two skills from your skills folder: **grilling** (map the decisions as a design tree, ask only what is unblocked, look facts up instead of asking; from https://github.com/mattpocock/skills, not bundled here, so install it alongside this skill) and **domain-modeling** (write each decision into the decisions file the moment it is settled; keep the glossary). Then run the interview by the rules below.
+Read and use two skills from your skills folder: **grilling** (map the decisions as a design tree, ask only what is unblocked, look facts up instead of asking; from https://github.com/mattpocock/skills, not bundled here, so install it alongside this skill) and **domain-lock** (write each decision into the decisions file the moment it is settled; keep the glossary). Then run the interview by the rules below.
 
 If the user says at the start that this grill needs no decisions file, skip the file writing and everything below that depends on it. Everything else stays.
 
@@ -39,7 +39,7 @@ The user's questions get asked. Every other question goes straight onto the **Fo
 
 The user can bounce any question with "that's the agent's": move it to For the brief without arguing.
 
-A mechanic with lock-in (it would take weeks to swap: a database, a data provider, a deployment target) fails row 2, so it is the user's: ask it, then give your recommendation after their answer. The brief writer marks a For-the-brief decision **[MAJOR]** by domain-modeling's three tests, the same way as any other.
+A mechanic with lock-in (it would take weeks to swap: a database, a data provider, a deployment target) fails row 2, so it is the user's: ask it, then give your recommendation after their answer. The brief writer marks a For-the-brief decision **[MAJOR]** by domain-lock's three tests, the same way as any other.
 
 ### 3. Frame each section first
 
@@ -53,7 +53,7 @@ For a new project with no folder yet, ask its name first (it names every file); 
 
 ### 5. Every decision of the user's gets examples
 
-For each decision that is the user's, get one to three examples in plain English: **situation → what the user expects**. Ask for them in their words first ("give me a case where this matters"), then add edge cases they missed (zero, empty, exactly at the limit, just over, bad input) for him to accept or change. The brief turns these into tests word for word, so the user can check the build against their vision by finding their examples in the tests.
+For each decision that is the user's, get one to three examples in plain English: **situation → what the user expects**. Ask for them in their words first ("give me a case where this matters"), then add edge cases they missed (zero, empty, exactly at the limit, just over, bad input) for them to accept or change. The brief turns these into tests word for word, so the user can check the build against their vision by finding their examples in the tests.
 
 ### 6. Say whose each decision is
 
@@ -67,4 +67,4 @@ At the bottom of the decisions file, keep **Open questions**: what is still to a
 
 When the frontier is empty, write the **Vision card** at the top of the decisions file: at most ten lines of outcomes and red lines, in the user's words where possible. This is the part they are meant to remember. Read it back to them and get their yes. Then mark Open questions "None, grill closed." Do not act on the decisions until the user confirms the grill is closed.
 
-The decisions file format, with all of these sections, is in `domain-modeling`'s DECISIONS-FORMAT.md.
+The decisions file format, with all of these sections, is in `domain-lock`'s DECISIONS-FORMAT.md.

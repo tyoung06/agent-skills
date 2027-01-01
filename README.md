@@ -9,10 +9,10 @@ These are [Agent Skills](https://agentskills.io) for coding agents such as Claud
 | Skill | What it does |
 |---|---|
 | [`build-start`](skills/build-start/SKILL.md) | A build loop that takes approved decisions or a brief and returns a one-screen hand-back. It writes the acceptance tests first, builds test-first, has a model from a different lab check each part, reviews the diff, runs the app's user journeys, sends a black-box tester that cannot see the code, and runs mutation testing on the changed code. It fixes mechanical problems itself and only brings back decisions that are truly the user's. It is a simplified version of my own multi-model router. |
-| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | A planning interview that sharpens a plan or design before anything is built. It asks one question at a time and waits for the user's own answer before showing a recommendation. It only asks questions that are the user's to decide (what they want, what is costly to undo, what they would notice day to day) and logs mechanics questions for the brief. Every decision is written down with plain-English examples, and the session ends with a short vision card. |
-| [`domain-modeling`](skills/domain-modeling/SKILL.md) | The helper `grill-with-docs` uses to keep a project glossary and a decisions file: it challenges fuzzy terms, records each decision as it is settled, and marks the few decisions that are major. Adapted from [mattpocock/skills](https://github.com/mattpocock/skills). |
+| [`spec-interview`](skills/spec-interview/SKILL.md) | A planning interview that sharpens a plan or design before anything is built. It asks one question at a time and waits for the user's own answer before showing a recommendation. It only asks questions that are the user's to decide (what they want, what is costly to undo, what they would notice day to day) and logs mechanics questions for the brief. Every decision is written down with plain-English examples, and the session ends with a short vision card. Adapted from Matt Pocock's `grill-with-docs` in [mattpocock/skills](https://github.com/mattpocock/skills), with the interview rules rewritten. |
+| [`domain-lock`](skills/domain-lock/SKILL.md) | The helper `spec-interview` uses to keep a project glossary and a decisions file: it challenges fuzzy terms, records each decision as it is settled, and marks the few decisions that are major. Adapted from Matt Pocock's `domain-modeling` in [mattpocock/skills](https://github.com/mattpocock/skills). |
 
-`grill-with-docs` also relies on the `grilling` skill from [mattpocock/skills](https://github.com/mattpocock/skills) for the design-tree interview method. `grilling` is not included here because it is upstream and unedited; install it from there alongside `grill-with-docs`.
+`spec-interview` also relies on the `grilling` skill from [mattpocock/skills](https://github.com/mattpocock/skills) for the design-tree interview method. `grilling` is not included here because it is upstream and unedited; install it from there alongside `spec-interview`.
 
 ## How build-start flows
 
@@ -56,10 +56,10 @@ Copy the skill folders into your agent's skills folder, for example for Claude C
 
 ```bash
 git clone https://github.com/tyoung06/agent-skills.git
-cp -R agent-skills/skills/build-start agent-skills/skills/grill-with-docs agent-skills/skills/domain-modeling ~/.claude/skills/
+cp -R agent-skills/skills/build-start agent-skills/skills/spec-interview agent-skills/skills/domain-lock ~/.claude/skills/
 ```
 
-Then install `grilling` from [mattpocock/skills](https://github.com/mattpocock/skills) into the same folder if you want to use `grill-with-docs`.
+Then install `grilling` from [mattpocock/skills](https://github.com/mattpocock/skills) into the same folder if you want to use `spec-interview`.
 
 Requirements:
 
@@ -78,7 +78,7 @@ python3 -m pytest tests
 
 ## Credits
 
-- [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). `build-start` folds in ideas and text from its `tdd`, `code-review`, `diagnosing-bugs` and `to-tickets` skills. `domain-modeling` is adapted from its `domain-modeling` skill. `grill-with-docs` builds on its `grilling` skill.
+- [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock (MIT). `build-start` folds in ideas and text from its `tdd`, `code-review`, `diagnosing-bugs` and `to-tickets` skills. `spec-interview` is adapted from its `grill-with-docs` skill and builds on its `grilling` skill. `domain-lock` is adapted from its `domain-modeling` skill.
 - [cursor/plugins](https://github.com/cursor/plugins) pstack by Lauren Tan (MIT). `build-start` folds in ideas from its `tdd` and verification skills.
 - The black-box test stage adapts an idea from Lucas Meijer about having an agent use a product without seeing its code.
 

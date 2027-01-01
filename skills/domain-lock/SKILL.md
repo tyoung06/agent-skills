@@ -1,5 +1,5 @@
 ---
-name: domain-modeling
+name: domain-lock
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing the project glossary (the project-named glossary file, like shop-glossary.md), or recording decisions from a grill in the project's decisions file.
 ---
 

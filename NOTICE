@@ -13,8 +13,8 @@ Used in:
 - skills/build-start/references/ (tdd.md, tests.md, mocking.md, review.md,
   debugging.md, slicing.md), adapted from the tdd, code-review,
   diagnosing-bugs and to-tickets skills.
-- skills/domain-modeling/, adapted from the domain-modeling skill.
-- skills/grill-with-docs/ builds on the grilling skill, which is not bundled.
+- skills/domain-lock/, adapted from the domain-modeling skill.
+- skills/spec-interview/, adapted from the grill-with-docs skill; it builds on the grilling skill, which is not bundled.
 
 MIT License
 
